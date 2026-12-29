@@ -1,21 +1,23 @@
-import { View, Text, Button, FlatList } from 'react-native';
+import { View, Text, Button, FlatList, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
 
 export default function Home() {
   const router = useRouter();
-  const [items] = useState([{ symbol: 'BTCUSDT', direction: 'WAIT' }]);
 
   return (
-    <View style={{ flex: 1, padding: 16, gap: 12 }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold' }}>Dashboard</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Dashboard</Text>
+      <Button title="Market Scanner" onPress={() => router.push('/scanner')} />
+      <Button title="Backtest" onPress={() => router.push('/backtest')} />
+      <Button title="Trade History" onPress={() => router.push('/trade-history')} />
+      <Button title="Demo Trading" onPress={() => router.push('/demo')} />
+      <Button title="Chart" onPress={() => router.push('/chart')} />
       <Button title="Settings" onPress={() => router.push('/settings')} />
-      <Text>Market Scanner (placeholder)</Text>
-      <FlatList data={items} keyExtractor={(i) => i.symbol} renderItem={({ item }) => (
-        <View style={{ padding: 8, borderBottomWidth: 1, borderColor: '#333' }}>
-          <Text>{item.symbol} — {item.direction}</Text>
-        </View>
-      )} />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 16, gap: 10 },
+  title: { fontSize: 22, fontWeight: 'bold', marginBottom: 20 },
+});
