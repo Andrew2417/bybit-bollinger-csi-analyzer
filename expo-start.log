@@ -1,0 +1,11 @@
+Starting project at /workspaces/bybit-bollinger-csi-analyzer
+Error: The required package `expo-asset` cannot be found
+Error: The required package `expo-asset` cannot be found
+    at getAssetPlugins (/workspaces/bybit-bollinger-csi-analyzer/node_modules/@expo/metro-config/src/ExpoMetroConfig.ts:65:11)
+    at getDefaultConfig (/workspaces/bybit-bollinger-csi-analyzer/node_modules/@expo/metro-config/src/ExpoMetroConfig.ts:373:21)
+    at loadMetroConfigAsync (/workspaces/bybit-bollinger-csi-analyzer/node_modules/@expo/cli/src/start/server/metro/instantiateMetro.ts:96:43)
+    at instantiateMetroAsync (/workspaces/bybit-bollinger-csi-analyzer/node_modules/@expo/cli/src/start/server/metro/instantiateMetro.ts:195:53)
+    at MetroBundlerDevServer.startImplementationAsync (/workspaces/bybit-bollinger-csi-analyzer/node_modules/@expo/cli/src/start/server/metro/MetroBundlerDevServer.ts:940:69)
+    at MetroBundlerDevServer.startAsync (/workspaces/bybit-bollinger-csi-analyzer/node_modules/@expo/cli/src/start/server/BundlerDevServer.ts:160:18)
+    at DevServerManager.startAsync (/workspaces/bybit-bollinger-csi-analyzer/node_modules/@expo/cli/src/start/server/DevServerManager.ts:184:7)
+    at startAsync (/workspaces/bybit-bollinger-csi-analyzer/node_modules/@expo/cli/src/start/startAsync.ts:99:3)
