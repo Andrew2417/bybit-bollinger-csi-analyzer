@@ -10,7 +10,11 @@
     "lint": "eslint . --ext .ts,.tsx",
     "test": "jest",
     "test:ci": "jest --ci --coverage",
-    "backtest": "ts-node scripts/run-backtest.ts"
+    "backtest": "ts-node scripts/run-backtest.ts",
+    "typecheck:log": "mkdir -p logs && tsc --noEmit > logs/typecheck.txt 2>&1; echo \"typecheck exit: $?\" >> logs/typecheck.txt",
+    "test:log": "mkdir -p logs && jest > logs/test.txt 2>&1; echo \"test exit: $?\" >> logs/test.txt",
+    "backtest:log": "mkdir -p logs && ts-node scripts/run-backtest.ts > logs/backtest.txt 2>&1; echo \"backtest exit: $?\" >> logs/backtest.txt",
+    "check:all": "mkdir -p logs && { npm run typecheck:log && npm run test:log && npm run backtest:log; } && cat logs/typecheck.txt logs/test.txt logs/backtest.txt > logs/check_all.txt 2>&1; echo \"=== FULL CHECK LOG ===\"; cat logs/check_all.txt"
   },
   "dependencies": {
     "expo": "~52.0.0",
