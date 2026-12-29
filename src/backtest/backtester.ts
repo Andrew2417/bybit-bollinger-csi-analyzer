@@ -55,7 +55,7 @@ export function runBacktest(candles: Candle[], params: BacktestParams): Backtest
   let capital = p.initialCapital;
   const equity: number[] = [capital];
   const trades: Trade[] = [];
-  let open: { dir: 'LONG' | 'SHORT'; entryIdx: number; entryPrice: number; qty: number; sl: number; tp?: number } | null = null;
+  let open: { dir: 'LONG' | 'SHORT'; entryIdx: number; entryPrice: number; qty: number; sl: number; tp?: number; entryFee: number } | null = null;
   let maxEq = capital, maxDd = 0;
   let feeTotal = 0;
   let loseStreak = 0, maxLoseStreak = 0;
@@ -103,7 +103,7 @@ export function runBacktest(candles: Candle[], params: BacktestParams): Backtest
           exitPrice: execExit,
           qty: open.qty,
           pnl: pnl - exitFee,
-          fees: exitFee,
+          fees: open.entryFee + exitFee,
           barsHeld,
           exitReason: reason!,
         });
@@ -138,7 +138,7 @@ export function runBacktest(candles: Candle[], params: BacktestParams): Backtest
         feeTotal += entryFee;
         capital -= entryFee;
         if (qty > 0) {
-          open = { dir, entryIdx: i, entryPrice, qty, sl: slPrice, tp: tpPrice };
+          open = { dir, entryIdx: i, entryPrice, qty, sl: slPrice, tp: tpPrice, entryFee };
         }
       }
     }
@@ -157,7 +157,7 @@ export function runBacktest(candles: Candle[], params: BacktestParams): Backtest
     const exitFee = execExit * open.qty * p.commission;
     feeTotal += exitFee;
     capital += pnl - exitFee;
-    trades.push({ entryTime: candles[open.entryIdx].time, exitTime: last.time, direction: open.dir, entryPrice: open.entryPrice, exitPrice: execExit, qty: open.qty, pnl: pnl - exitFee, fees: exitFee, barsHeld: candles.length - 1 - open.entryIdx, exitReason: 'TIME' });
+    trades.push({ entryTime: candles[open.entryIdx].time, exitTime: last.time, direction: open.dir, entryPrice: open.entryPrice, exitPrice: execExit, qty: open.qty, pnl: pnl - exitFee, fees: open.entryFee + exitFee, barsHeld: candles.length - 1 - open.entryIdx, exitReason: 'TIME' });
     if (open.dir === 'LONG') longTrades++; else shortTrades++;
     holdSum += candles.length - 1 - open.entryIdx;
     if (pnl - exitFee >= 0) { wins++; sumWin += (pnl - exitFee); } else { losses++; sumLoss += Math.abs(pnl - exitFee); }

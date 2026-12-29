@@ -42,7 +42,8 @@ export function csi(candles: { high: number; low: number; open: number; close: n
     const meanR = ranges.reduce((a, b) => a + b, 0) / ranges.length;
     const varR = ranges.reduce((a, b) => a + (b - meanR) ** 2, 0) / ranges.length;
     const sdR = Math.sqrt(varR);
-    const rangeZ = sdR === 0 ? 0 : (range - meanR) / sdR;
+    const rangeZRaw = sdR === 0 ? 0 : (range - meanR) / sdR;
+    const rangeZ = Math.max(-3, Math.min(3, rangeZRaw));
     // ATR rolling mean over atrPeriod ending i
     let atrSum = 0;
     for (let j = i - atrPeriod + 1; j <= i; j++) atrSum += tr[j];
