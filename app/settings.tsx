@@ -26,7 +26,7 @@ export default function SettingsScreen() {
         <Card.Content>
           <TextInput label="Max Order Value (USDT)" value={String(settings.maxOrderValue)} onChangeText={(v) => update({ maxOrderValue: Number(v) || 0 })} keyboardType="numeric" />
           <TextInput label="Max Open Orders" value={String(settings.maxOpenOrders)} onChangeText={(v) => update({ maxOpenOrders: Number(v) || 0 })} keyboardType="numeric" />
-          <TextInput label="Risk per Trade (%)" value={String(settings.riskPerTrade)} onChangeText={(v) => update({ riskPerTrade: Number(v) || 0 })} keyboardType="numeric" />
+          <TextInput label="Risk per Trade (%)" value={String((settings.riskPerTrade ?? 0.02) * 100)} onChangeText={(v) => update({ riskPerTrade: Number(v) / 100 || 0.02 })} keyboardType="numeric" />
           <TextInput label="Avg Hold Bars" value={String(settings.avgHoldBars)} onChangeText={(v) => update({ avgHoldBars: Number(v) || 0 })} keyboardType="numeric" />
           <TextInput label="Leverage (x)" value={String(settings.leverage)} onChangeText={(v) => update({ leverage: Number(v) || 0 })} keyboardType="numeric" />
         </Card.Content>

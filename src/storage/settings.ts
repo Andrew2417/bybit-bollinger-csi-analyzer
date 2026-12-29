@@ -13,7 +13,7 @@ export const defaultSettings: AppSettings = {
   apiSecret: '',
   maxOrderValue: 100,
   maxOpenOrders: 3,
-  riskPerTrade: 2,
+  riskPerTrade: 0.02,
   avgHoldBars: 3,
   leverage: 5,
 };

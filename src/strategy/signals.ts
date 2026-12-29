@@ -19,6 +19,7 @@ export interface StrategyParams {
   minCluster: number;
   bullQ: number;
   bearQ: number;
+  riskPerTrade: number;
   cscLookback?: number;
   emaEnabled: boolean;
   emaPeriod: number;
@@ -32,6 +33,7 @@ export const defaultParams: StrategyParams = {
   rsiMode: 'rolling',
   rsiLongThreshold: 60,
   rsiShortThreshold: 40,
+  riskPerTrade: 0.02,
   csiVolWindow: 50,
   csiZWindow: 50,
   csiAtrPeriod: 14,
